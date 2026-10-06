@@ -1,7 +1,6 @@
 // auth.config.ts
 
 import type { NextAuthConfig } from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
 import { NextResponse } from "next/server";
 
 export const authConfig = {
@@ -15,27 +14,7 @@ export const authConfig = {
     maxAge: 30 * 24 * 60 * 60, // 30 days
   },
 
-  /**
-   * Placeholder provider.
-   *
-   * The real Credentials provider (with Prisma database lookup)
-   * is defined in auth.ts.
-   *
-   * A provider must still exist here so middleware can initialise
-   * NextAuth without importing Prisma.
-   */
-  providers: [
-    CredentialsProvider({
-      credentials: {
-        email: { type: "email" },
-        password: { type: "password" },
-      },
-
-      async authorize() {
-        return null;
-      },
-    }),
-  ],
+	providers: [],
 
   callbacks: {
     authorized({ request, auth }) {

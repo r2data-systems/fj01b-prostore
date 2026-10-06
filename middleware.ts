@@ -1,20 +1,27 @@
 // middleware.ts
 
-import NextAuth from "next-auth";
-import { authConfig } from "@/auth.config";
+import { NextRequest, NextResponse } from "next/server";
 
-export const { auth: middleware } = NextAuth(authConfig);
+export default function middleware(request: NextRequest) {
+  if (!request.cookies.get("sessionCartID")) {
+    const sessionCartID = crypto.randomUUID();
 
-export default middleware;
+    const response = NextResponse.next({
+      request: {
+        headers: new Headers(request.headers),
+      },
+    });
+
+    response.cookies.set("sessionCartID", sessionCartID);
+
+    return response;
+  }
+
+  return NextResponse.next();
+}
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except:
-     * - api routes
-     * - Next.js internals
-     * - static assets
-     */
     "/((?!api|_next/static|_next/image|favicon.ico).*)",
   ],
 };
