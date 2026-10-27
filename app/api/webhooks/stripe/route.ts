@@ -4,6 +4,10 @@ import { updateOrder2Paid } from "@/lib/actions/order.actions";
 
 // define POST handler for Stripe webhook
 export async function POST(req: NextRequest) {
+	console.log("##############################");
+  console.log("### STRIPE WEBHOOK V01 HIT ###");
+  console.log("##############################");
+	console.log("Webhook received at:", new Date().toISOString());
 
 	// Build the webhook event
 	const event = await Stripe.webhooks.constructEvent(
