@@ -4,6 +4,10 @@ import { updateOrder2Paid } from "@/lib/actions/order.actions";
 
 // define POST handler for Stripe webhook
 export async function POST(req: NextRequest) {
+	console.log("##############################");
+  console.log("### STRIPE WEBHOOK V01 HIT ###");
+  console.log("##############################");
+	console.log("Webhook received at:", new Date().toISOString());
 
 	// Build the webhook event
 	const event = await Stripe.webhooks.constructEvent(
@@ -14,11 +18,19 @@ export async function POST(req: NextRequest) {
 
 	// Check for successful payment
 	if (event.type === 'charge.succeeded') {
-		const {object} = event.data;
+		const { object } = event.data;
+
+		console.log('STRIPE CHARGE:', {
+				id: object.id,
+				metadata: object.metadata,
+				payment_intent: object.payment_intent,
+				amount: object.amount,
+				billing_email: object.billing_details?.email,
+		});
 
 		// Update order status
 		await updateOrder2Paid({
-			orderID: object.metadata.orderId,
+			orderID: object.metadata.orderID,
 			paymentResult: {
 				id: object.id,
 				status: 'COMPLETED',
