@@ -15,10 +15,45 @@ import {
 
 import { Order } from "@/types";
 import { formatCurrency } from "@/lib/utils";
+import sampleData from "@/db/sample-data";
+
+import dotenv from "dotenv";
+dotenv.config();
+
+PurchaseReceiptEmail.PreviewProps = {
+  order: {
+    id: '1234567890',
+    userID: '123',
+    user: { name: 'John Doe', email: 'john@example.com' },
+    paymentMethod: 'Stripe',
+		shippingAddress: {fullName: 'John Doe', streetAddress: '123 Main St.', city: 'New York', postalCode: '10001', country: 'US'},
+		createdAt: new Date(),
+		totalPrice: '100',
+		taxPrice: '8',
+		shippingPrice: '12',
+		itemsPrice: '80',
+		orderitems: sampleData.products.map((x) => ({
+			name: x.name,
+			orderID: '123',
+			productID: '123',
+			slug: x.slug,
+			qty: x.stock,
+			image: x.images[0],
+			price: x.price.toString()
+		})),
+		isDelivered: true,
+		deliveredAt: new Date(),
+		isPaid: true,
+		paidAt: new Date(),
+		paymentResult: {id: '123', status: 'succeeded', pricePaid: '100', emailAddress: 'test@test.com'}
+  },
+} satisfies OrderInformationProps;
 
 const dateFormatter = new Intl.DateTimeFormat('en', {dateStyle: "medium"});
 
-const PurchaseReceiptEmail = ({order}: {order: Order}) => {
+type OrderInformationProps = {order: Order};
+
+export default function PurchaseReceiptEmail ({order}: OrderInformationProps) {
 	return (
     <Html>
       <Preview>View Order Receipt</Preview>
@@ -98,4 +133,4 @@ const PurchaseReceiptEmail = ({order}: {order: Order}) => {
   );
 }
  
-export default PurchaseReceiptEmail;
+//export default PurchaseReceiptEmail;

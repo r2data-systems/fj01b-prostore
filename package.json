@@ -11,7 +11,8 @@
     "clean": "rm -rf .next node_modules package-lock.json prisma/migrations",
     "postinstall": "npx prisma generate",
     "test": "jest",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "email": "cp .env ./node_modules/react_email && email dev --dir email --port 3001"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.10.0",
@@ -60,6 +61,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@prisma/client": "^6.16.1",
+    "@react-email/ui": "^6.11.16",
     "@types/jest": "^30.0.0",
     "@types/node": "^20.19.27",
     "@types/react": "^19",
